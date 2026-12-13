@@ -715,3 +715,43 @@ main h3, main h4 { font-family: var(--mono); }
 }
 /* the note moved next to the contact box */
 .page-note { margin: 2rem 0 0; }
+
+/* ---------- in memoriam: Tim Peters ---------- */
+.memoriam-section { padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 3rem); }
+.memoriam-section .memoriam { margin-top: 0; }
+.memoriam {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 1.3rem 1.5rem;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid var(--panel-line);
+  border-left: 3px solid var(--lightblue);
+  border-radius: 14px;
+}
+.memoriam-icon { width: 132px; height: auto; display: block; }
+.memoriam-kicker {
+  font-family: var(--mono); font-size: .78rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--lightblue); margin: 0 0 .15rem;
+}
+.memoriam h3 {
+  font-family: var(--mono); font-size: 1.1rem; font-weight: 700;
+  color: var(--ink); margin: 0 0 .6rem;
+}
+.memoriam h3 span { font-weight: 400; color: rgba(234, 242, 255, 0.7); }
+.memoriam p { font-size: .95rem; margin: 0 0 .6rem; color: rgba(234, 242, 255, 0.9); }
+.memoriam p.memoriam-sig { font-family: var(--mono); font-size: .85rem; color: var(--lightblue); margin-bottom: .7rem; }
+.memoriam p.memoriam-link { font-family: var(--mono); font-size: .82rem; margin: 0; }
+.memoriam-flame { transform-origin: 97px 20px; animation: memoriam-flicker 3.2s ease-in-out infinite; }
+@keyframes memoriam-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
+  35%      { transform: scale(.94, 1.05) rotate(-2deg); opacity: .92; }
+  70%      { transform: scale(1.04, .96) rotate(2deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .memoriam-flame { animation: none; } }
+@media (max-width: 560px) {
+  .memoriam { grid-template-columns: 1fr; gap: .8rem; }
+  .memoriam-icon { width: 104px; }
+}

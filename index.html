@@ -95,6 +95,63 @@
   </div>
 </section>
 
+<!-- ---- IN MEMORIAM ---- -->
+  <section id="in-memoriam" class="memoriam-section">
+    <div class="container">
+        <aside class="memoriam" aria-labelledby="memoriam-title">
+          <svg class="memoriam-icon" viewBox="0 -12 120 104" role="img"
+               aria-label="A sorted run of bars; the tallest is a lit candle. A small snake rests at its foot.">
+            <defs>
+              <radialGradient id="memoriamGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#FFFF00" stop-opacity=".34" />
+                <stop offset="1" stop-color="#FFFF00" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="97" cy="15" r="21" fill="url(#memoriamGlow)" />
+            <g fill="rgba(13,237,247,.10)" stroke="#0DEDF7" stroke-opacity=".6" stroke-width="1.2">
+              <rect x="8"  y="72" width="10" height="12" rx="1.5" />
+              <rect x="22" y="65" width="10" height="19" rx="1.5" />
+              <rect x="36" y="58" width="10" height="26" rx="1.5" />
+              <rect x="50" y="51" width="10" height="33" rx="1.5" />
+              <rect x="64" y="44" width="10" height="40" rx="1.5" />
+              <rect x="78" y="37" width="10" height="47" rx="1.5" />
+            </g>
+            <rect x="92" y="30" width="10" height="54" rx="1.5" fill="#EAF2FF" fill-opacity=".9" />
+            <path d="M97 30 v-5" stroke="#EAF2FF" stroke-width="1.2" stroke-linecap="round" />
+            <g class="memoriam-flame">
+              <path d="M97 6 C101.5 12.5 102.2 16 102.2 18.3 a5.2 5.2 0 0 1 -10.4 0 C91.8 16 92.5 12.5 97 6 Z" fill="#FFFF00" />
+              <path d="M97 13.5 C99 16.5 99.4 18 99.4 19.2 a2.4 2.4 0 0 1 -4.8 0 C94.6 18 95 16.5 97 13.5 Z" fill="#B5FF00" />
+            </g>
+            <line x1="4" y1="85.5" x2="116" y2="85.5" stroke="#0DEDF7" stroke-opacity=".35" stroke-width="1" />
+            <path d="M10 81 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0 q4 -5 8 -3"
+                  fill="none" stroke="#00D600" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <ellipse cx="70.5" cy="79.2" rx="3.6" ry="2.6" fill="#00D600" />
+            <circle cx="71.6" cy="78.6" r=".8" fill="#001C6B" />
+          </svg>
+          <div>
+            <p class="memoriam-kicker">In memoriam</p>
+            <h3 id="memoriam-title">Tim Peters <span>(1952&ndash;2026)</span></h3>
+            <p>
+              Powersort is, at heart, a small change to Tim&rsquo;s work: it revises one decision
+              inside Timsort, the sort he gave Python in 2002, and leaves the rest exactly as he
+              built it. Tim cared deeply about clean and elegant algorithmic solutions, and that he
+              welcomed Powersort into his own sort is a lasting honor.
+            </p>
+            <p>
+              I knew Tim through his emails: thoughtful, personally and technically enlightening,
+              and always helpful. His encouragement reached me at a time when it meant a great deal
+              to me. Thank you, Tim.
+            </p>
+            <p class="memoriam-sig">&mdash; Sebastian Wild</p>
+            <p class="memoriam-link">
+              <a href="https://discuss.python.org/t/in-memoriam-tim-peters-1952-2026/110028"
+                 target="_blank" rel="noopener">Remembrances from the Python community&nbsp;&rarr;</a>
+            </p>
+          </div>
+        </aside>
+    </div>
+  </section>
+
 <!-- ---- OVERVIEW ---- -->
   <section id="overview">
     <div class="container">
@@ -1108,6 +1165,17 @@ For helper functions, see <a href="https://tiny.cc/timsort" target="_blank" rel=
     <a href="mailto:powersort@liverpool.ac.uk">Contact</a>
   </p>
 </footer>
+
+<!-- in memoriam Tim Peters (self-contained, no stylesheet needed) -->
+<div class="memoriam-line" style="width:100%;box-sizing:border-box;padding:.7rem clamp(1rem,4vw,3rem) 1.1rem;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;line-height:1.5;color:rgba(234,242,255,.72);text-align:center;">
+  <svg viewBox="0 0 34 30" aria-hidden="true" style="display:inline-block;width:1.5em;height:auto;vertical-align:-.3em;margin-right:.35em;">
+    <g fill="#0DEDF7" fill-opacity=".55"><rect x="1" y="21" width="5" height="8" rx="1"/><rect x="8" y="17" width="5" height="12" rx="1"/><rect x="15" y="13" width="5" height="16" rx="1"/></g>
+    <rect x="22" y="9" width="5" height="20" rx="1" fill="#EAF2FF"/>
+    <path d="M24.5 1 C27 4.5 27.3 5.8 27.3 6.6 a2.8 2.8 0 0 1 -5.6 0 C21.7 5.8 22 4.5 24.5 1 Z" fill="#FFFF00"/>
+  </svg>In memory of Tim Peters (1952&ndash;2026), on whose Timsort all of this builds.
+  <a href="https://discuss.python.org/t/in-memoriam-tim-peters-1952-2026/110028" target="_blank" rel="noopener" style="color:#0DEDF7;">Remembrances&nbsp;&rarr;</a>
+</div>
+
 
 <script src="splash.js"></script>
 <script src="app.js"></script>
