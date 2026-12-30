@@ -516,6 +516,17 @@ main pre a:hover { color: #ffffff; }
 .badge-good a { color: var(--darkblue); }
 
 /* implementations */
+/* the Powersort detector, with its card for the browser of the visitor */
+.detector-box {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem;
+  margin-top: 1.5rem; padding: 1.4rem 1.5rem;
+  background: var(--panel); border: 1px solid var(--lime); border-radius: var(--radius);
+}
+.detector-text { flex: 1 1 320px; min-width: 0; }
+.detector-text h3 { margin: 0 0 .4rem; font-size: 1.2rem; color: var(--lime); }
+.detector-text p { margin: 0 0 1rem; font-size: .95rem; }
+.detector-card { flex: 0 1 380px; min-width: 0; }
+.detector-card:not([data-verdict]) { display: none; }   /* as long as there is no card */
 .impl-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
 .impl-item {
   display: flex; align-items: flex-start; gap: 1rem;

@@ -482,10 +482,21 @@
     <p class="section-intro">
       Powersort is used in a growing number of language runtimes, standard libraries, and
       scientific/systems software. All links below are to open-source code.
-      What does your language use? The
-      <a href="https://powersort.github.io/detector/">Powersort detector</a> finds out from the
-      comparisons that its sort makes.
     </p>
+
+    <div class="detector-box">
+      <div class="detector-text">
+        <h3>What does your language sort with?</h3>
+        <p>
+          The <strong>Powersort detector</strong> finds out. Give it any sort that takes a
+          comparison function. From nothing but the comparisons, it tells whether Powersort,
+          Timsort, or another method is at work. Try it with your browser, or with a short
+          program in many other languages.
+        </p>
+        <a class="btn btn-primary" href="https://powersort.github.io/detector/">Open the Powersort detector</a>
+      </div>
+      <div class="detector-card" data-powersort-gadget></div><!-- filled by gadget.js, see the end of this file -->
+    </div>
 
     <div class="impl-list">
 
