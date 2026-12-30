@@ -161,7 +161,7 @@
         cost. It was designed by
         <strong>J.&nbsp;Ian&nbsp;Munro</strong> and <strong>Sebastian&nbsp;Wild</strong>
         and presented at <a href="https://www.wild-inter.net/publications/munro-wild-2018">ESA&nbsp;2018</a>. In&nbsp;Python&nbsp;3.11, it <a href="#python">replaced</a> Timsort's merge policy
-        in CPython, and it is also widely used beyond CPython (including Apple's WebKit, PyPy and NumPy).
+        in CPython, and it is also widely used beyond CPython (including Apple's WebKit, PyPy, NumPy and GNU Emacs).
       </p>
 
       <div class="card-grid">
@@ -640,6 +640,23 @@ print(data)       <span class="code-comment"># [1, 1, 2, 3, 4, 5, 5, 6, 9]</span
             See <code>powerloop</code> and <code>found_new_run_</code> in the source,
             introduced via
             <a href="https://github.com/numpy/numpy/pull/29208" target="_blank" rel="noopener">NumPy PR&nbsp;#29208</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="impl-item">
+        <span class="impl-lang c">C</span>
+        <div>
+          <h3>
+            <a href="https://github.com/emacs-mirror/emacs/blob/master/src/sort.c" target="_blank" rel="noopener">
+              GNU Emacs 29+ (<code>src/sort.c</code>)
+            </a>
+          </h3>
+          <p>
+            The <code>sort</code> function of Emacs Lisp uses Powersort since Emacs&nbsp;29.1
+            (July&nbsp;2023), both for lists and for vectors. Andrew&nbsp;G.&nbsp;Cohen adapted
+            CPython's C code for Emacs. Look for <code>powerloop</code> and
+            <code>found_new_run</code> in the source.
           </p>
         </div>
       </div>
