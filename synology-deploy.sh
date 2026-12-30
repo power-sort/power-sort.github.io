@@ -13,5 +13,7 @@ rsync -e 'ssh -p 222' -av --copy-links --delete \
 	--exclude pen-down-v\* \
 	--exclude playground \
 	--exclude pen-down/worker \
-	--exclude pen-down/src
+	--exclude pen-down/src \
+	--exclude verified-powersort \
+	--exclude powersort-detector
 ssh -p222 Sebastian@disk.wild-inter.net 'chmod -R go+r /volume1/web/*'

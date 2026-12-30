@@ -181,7 +181,8 @@
           <p>Its mathematically grounded <em>node-power merge policy</em> builds merge trees with
              provable <em>merge cost</em> at most <em>n</em>&nbsp;·&nbsp;<em>H</em>&nbsp;+&nbsp;2<em>n</em> — sorting with
              <em>n</em>&nbsp;·&nbsp;<em>H</em>&nbsp;+&nbsp;3<em>n</em> ≤ <em>n</em> log₂ <em>n</em> + O(<em>n</em>)
-             comparisons, where <em>H</em> is the <em><a href="https://speakerdeck.com/sebawild/nearly-optimal-mergesort?slide=39">run-length entropy</a></em> of the input.</p>
+             comparisons, where <em>H</em> is the <em><a href="https://speakerdeck.com/sebawild/nearly-optimal-mergesort?slide=39">run-length entropy</a></em> of the input.
+             <a href="https://powersort.github.io/verified-powersort/">Here is why.</a></p>
           <figure class="card-fig">
             <img src="assets/Powersort_MergeTree_01_crop.jpg" alt="Merge tree structure diagram showing node relationships" loading="lazy" />
             <figcaption>The order of merges is governed by the merge policy</figcaption>
@@ -327,7 +328,7 @@
 
   <div class="explain-grid">
     <div class="explain-card">
-      <h3><span class="k">?</span> why it works</h3>
+      <h3><span class="k">↑</span> tidy stack</h3>
       <p>The stack keeps boundary powers strictly increasing from bottom to top, so every merge
          is a node of the merge tree "closed off" as soon as the scan passes it. Runs are touched
          only when merged — the whole policy costs O(1) extra work per run.</p>
@@ -354,9 +355,9 @@
         <p>
           Given an array of length <code>n</code>, two adjacent runs starting at position
           <code>i</code> and <code>j = i + |A|</code> (where <code>|A|</code> is the length
-          of run&nbsp;A), the run-boundary power <em>k</em> is the number of leading identical bits in
+          of run&nbsp;A), the run-boundary power <em>k</em> is the position of the first bit in which
           the binary representations of the fractions
-          <code>(i + |A|/2) / n</code> and <code>(j + |B|/2) / n</code>.
+          <code>(i + |A|/2) / n</code> and <code>(j + |B|/2) / n</code> differ.
           It can be computed as follows (for a more efficient solution, see below):
         </p>
         <pre><code><span class="code-keyword">import</span> math
@@ -436,9 +437,41 @@
         a stack overflow from adversarial inputs!
       </p>
       <p>While Timsort was eventually patched, Powersort's mathematically grounded merge policy 
-        elegantly resolves this issue from first principles, making the formal proof for correctness and 
+        elegantly resolves this issue from first principles, making the <a href="https://powersort.github.io/verified-powersort/#lean">formal proof</a> for correctness and 
         needed stack size robust and intuitive.
       </p>
+    </div>
+  </section>
+
+  <!-- ---- WHY IT WORKS (to take it out again: delete this section and assets/why-it-works*.svg) ---- -->
+  <section id="why">
+    <div class="container">
+      <h2 class="section-heading">Why It Works</h2>
+      <p class="section-intro">
+        Every run comes with a budget: a run of length <em>L</em> may take part in
+        log₂(<em>n</em>/<em>L</em>)&nbsp;+&nbsp;2 merges, so long runs in few and short runs in many.
+        Whatever the runs look like, <strong>no run ever goes over budget</strong>.
+      </p>
+      <figure class="asset-panel">
+        <a href="https://powersort.github.io/verified-powersort/#runs=7,3,1,1,6,16,6,1,3,6">
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/why-it-works-narrow.svg" width="360" height="285" />
+            <img src="assets/why-it-works.svg" width="940" height="321" loading="lazy"
+                 alt="The merge tree of ten runs. Behind it, a budget hangs above each run, shallow for long runs and deep for short ones. No merge above a run lies deeper than the run's budget." />
+          </picture>
+        </a>
+        <figcaption>The showcase example from above: its merge tree, and the budgets of its runs</figcaption>
+      </figure>
+      <p style="margin:1.2rem 0 1.4rem; max-width:72ch;">
+        Each bar is a merge, as wide as it is expensive. All of them lie within the budgets, so the
+        <em>merge cost</em> is at most their total area: <em>n</em>&nbsp;·&nbsp;<em>H</em> (blue), which no merge order can beat,
+        plus 2<em>n</em> (green). The run stack stays short, too: no two runs on it have the same
+        power, and no power is larger than log₂&nbsp;<em>n</em>&nbsp;+&nbsp;1.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:.7rem;">
+        <a class="btn btn-primary" href="https://powersort.github.io/verified-powersort/">See why, step by step</a>
+        <a class="btn btn-outline" href="https://powersort.github.io/verified-powersort/#lean">The proof, checked in Lean</a>
+      </div>
     </div>
   </section>
 
@@ -915,6 +948,28 @@ For helper functions, see <a href="https://tiny.cc/timsort" target="_blank" rel=
                href="https://speakerdeck.com/sebawild/nearly-optimal-mergesort"
                target="_blank" rel="noopener">
               Slides ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="pub-entry">
+          <div class="pub-title">
+            Powersort's Merge Cost, Explained
+          </div>
+          <div class="pub-venue">
+            Interactive explanation of the two guarantees: merge cost at most <em>n</em>&nbsp;·&nbsp;<em>H</em>&nbsp;+&nbsp;2<em>n</em>,
+            and never more than lg&nbsp;<em>n</em>&nbsp;+&nbsp;1 waiting runs.
+            The complete machine-checked proof (Lean&nbsp;4) is embedded next to the pictures.
+          </div>
+          <div class="pub-links">
+            <a class="btn btn-primary" href="https://powersort.github.io/verified-powersort/">
+              Read the explanation
+            </a>
+            <a class="btn btn-outline" href="https://powersort.github.io/verified-powersort/#lean">
+              The proof in Lean
+            </a>
+            <a class="btn btn-outline" href="https://github.com/powersort/verified-powersort">
+              Sources
             </a>
           </div>
         </div>
