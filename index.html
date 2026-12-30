@@ -41,7 +41,6 @@
     <a href="#algorithm">algorithm</a>
     <a href="#playground">try it!</a>
     <a href="#why">why it works</a>
-    <a href="#python">python 3.11</a>
     <a href="#code">code</a>
     <a href="#variants">variants</a>
     <a href="#publications">publications</a>
@@ -476,71 +475,6 @@
     </div>
   </section>
 
-  <!-- ---- PYTHON 3.11 ---- -->
-  <section id="python">
-    <div class="container">
-      <h2 class="section-heading">Powersort in Python 3.11</h2>
-      <p class="section-intro">
-        Python's built-in <code>list.sort()</code> and <code>sorted()</code> have used Timsort
-        since Python&nbsp;2.3. With <strong>Python&nbsp;3.11</strong> (released October 2022),
-        the CPython team adopted Powersort's merge strategy, making every Python program that
-        sorts data an implicit beneficiary of this research.
-      </p>
-
-      <div class="python-banner">
-        <div class="py-logo" aria-hidden="true">🐍</div>
-        <div>
-          <h3>Merged into CPython 3.11</h3>
-          <p>
-            The Powersort merge policy for CPython was integrated via <strong>bpo-34561</strong>,
-            with the final implementation committed by Tim Peters. It is active in all Python
-            releases from 3.11 onwards. No API changes — <code>list.sort()</code> works exactly
-            as before, just faster and provably better on adversarial inputs.
-          </p>
-        </div>
-      </div>
-
-      <div style="margin-top:2rem;">
-        <h3 style="color:var(--clr-primary); margin-bottom:.75rem;">What changed?</h3>
-        <ul style="padding-left:1.5rem; display:grid; gap:.6rem; font-size:.95rem;">
-          <li>
-            <strong>The merge-decision logic</strong> inside Timsort's run-stacking loop was
-            replaced with the node-power computation — a single integer loop needing no
-            floating-point arithmetic.
-          </li>
-          <li>
-            <strong>Timsort's complex merge invariants</strong> (stack-balance checks) were
-            simplified while retaining all existing optimisations
-            such as galloping merges and binary insertion sort for short runs.
-          </li>
-          <li>
-            <strong>Performance</strong> is equivalent or faster across benchmark sets, with
-            measurable wins on adversarial sequences that Timsort handled sub-optimally
-            (see <a href="https://www.wild-inter.net/posts/powersort-in-python-3.11"
-            target="_blank" rel="noopener">benchmark discussion</a> and
-            <a href="https://bugs.python.org/issue34561"
-            target="_blank" rel="noopener">bpo-34561</a>).
-          </li>
-          <li>
-            <strong>Full backwards compatibility</strong>: the sort is still stable, in-place
-            (logically), and respects custom key functions and comparison operators.
-          </li>
-        </ul>
-      </div>
-
-      <div style="margin-top:1.5rem;">
-        <h3 style="color:var(--clr-primary); margin-bottom:.75rem;">Try it yourself</h3>
-        <pre><code><span class="code-comment"># Python 3.11+ uses Powersort under the hood automatically</span>
-<span class="code-keyword">import</span> sys
-print(sys.version)  <span class="code-comment"># 3.11.x ...</span>
-
-data = [<span class="code-number">5</span>, <span class="code-number">3</span>, <span class="code-number">1</span>, <span class="code-number">4</span>, <span class="code-number">1</span>, <span class="code-number">5</span>, <span class="code-number">9</span>, <span class="code-number">2</span>, <span class="code-number">6</span>]
-data.sort()       <span class="code-comment"># Powersort at work!</span>
-print(data)       <span class="code-comment"># [1, 1, 2, 3, 4, 5, 5, 6, 9]</span></code></pre>
-      </div>
-    </div>
-  </section>
-
 <!-- ---- CODE ---- -->
 <section id="code">
   <div class="container">
@@ -584,6 +518,7 @@ print(data)       <span class="code-comment"># [1, 1, 2, 3, 4, 5, 5, 6, 9]</span
           <p>
             The production C source code powering <code>list.sort()</code> in every default
             Python&nbsp;3.11+ installation. Look for <code>powerloop</code> in the source.
+            The <a href="#python">change in Python&nbsp;3.11</a> is described below.
           </p>
         </div>
       </div>
@@ -846,9 +781,8 @@ For helper functions, see <a href="https://tiny.cc/timsort" target="_blank" rel=
           </p>
         </div>
       </div>
-    </div>
-    
-    <div class="impl-item">
+
+      <div class="impl-item">
         <span class="impl-lang java">Java</span>
         <div>
           <h3>
@@ -865,7 +799,50 @@ For helper functions, see <a href="https://tiny.cc/timsort" target="_blank" rel=
           </p>
         </div>
       </div>
+    </div>
 
+    <!-- History: how Powersort came to CPython -->
+    <h3 id="python" style="margin-top:2.5rem; color:var(--clr-primary); margin-bottom:.75rem;">
+      Powersort in Python 3.11
+    </h3>
+    <p class="section-intro">
+      Python's built-in <code>list.sort()</code> and <code>sorted()</code> have used Timsort
+      since Python&nbsp;2.3. With <strong>Python&nbsp;3.11</strong> (released October 2022),
+      the CPython team adopted Powersort's merge strategy, making every Python program that
+      sorts data an implicit beneficiary of this research.
+    </p>
+    <p class="section-intro">
+      The Powersort merge policy for CPython was integrated via <strong>bpo-34561</strong>,
+      with the final implementation committed by Tim Peters. It is active in all Python
+      releases from 3.11 onwards. No API changes — <code>list.sort()</code> works exactly
+      as before, just faster and provably better on adversarial inputs.
+    </p>
+
+    <h4 style="margin:1.6rem 0 .6rem;">What changed?</h4>
+    <ul style="padding-left:1.5rem; display:grid; gap:.6rem; font-size:.95rem;">
+      <li>
+        <strong>The merge-decision logic</strong> inside Timsort's run-stacking loop was
+        replaced with the node-power computation — a single integer loop needing no
+        floating-point arithmetic.
+      </li>
+      <li>
+        <strong>Timsort's complex merge invariants</strong> (stack-balance checks) were
+        simplified while retaining all existing optimisations
+        such as galloping merges and binary insertion sort for short runs.
+      </li>
+      <li>
+        <strong>Performance</strong> is equivalent or faster across benchmark sets, with
+        measurable wins on adversarial sequences that Timsort handled sub-optimally
+        (see <a href="https://www.wild-inter.net/posts/powersort-in-python-3.11"
+        target="_blank" rel="noopener">benchmark discussion</a> and
+        <a href="https://bugs.python.org/issue34561"
+        target="_blank" rel="noopener">bpo-34561</a>).
+      </li>
+      <li>
+        <strong>Full backwards compatibility</strong>: the sort is still stable, in-place
+        (logically), and respects custom key functions and comparison operators.
+      </li>
+    </ul>
   </div>
 </section>
 
